@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic sample feed for the offline demo. -->
+<rss version="2.0">
+  <channel>
+    <title>Sample News</title>
+    <item>
+      <title>City council approves new cycling lanes</title>
+      <link>https://news.example.com/cycling-lanes</link>
+      <pubDate>Mon, 10 Mar 2025 09:30:00 +0000</pubDate>
+      <description>Work on the first route starts in April.</description>
+    </item>
+    <item>
+      <title>City council approves new cycling lanes!</title>
+      <link>https://news.example.com/cycling-lanes-update</link>
+      <pubDate>Mon, 10 Mar 2025 09:45:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Local bakery wins "Best in Region" award</title>
+      <link>https://news.example.com/bakery</link>
+      <pubDate>Mon, 10 Mar 2025 08:15:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Rain &amp; wind expected: what drivers should know</title>
+      <link>https://news.example.com/weather?lang=en&amp;ref=rss</link>
+      <pubDate>Mon, 10 Mar 2025 07:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Museum opens an exhibition about the region's railway history</title>
+      <link>https://news.example.com/museum</link>
+      <pubDate>Sun, 09 Mar 2025 16:20:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>An old story from last year</title>
+      <link>https://news.example.com/old-story</link>
+      <pubDate>Fri, 05 Jan 2024 10:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>

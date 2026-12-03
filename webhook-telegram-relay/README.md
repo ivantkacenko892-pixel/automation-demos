@@ -5,6 +5,27 @@ and forwards them to Telegram as nicely formatted messages.
 
 > Portfolio demo project. Pure Python standard library (`http.server`, `hmac`, `urllib`), no third-party dependencies.
 
+## Demo
+
+Offline: `examples/demo.py` starts the relay on a free local port, sends one correctly signed webhook and one forged one:
+
+```bash
+python examples/demo.py
+```
+
+```text
+1) a correctly signed webhook
+  [Telegram would receive, parse_mode=HTML]
+    <b>Deploy finished</b>
+    main -&gt; production &amp; checks &lt;ok&gt;
+  HTTP 200 {'status': 'sent'}
+
+2) the same webhook with a forged signature
+  HTTP 401 {'error': 'invalid signature'}
+```
+
+Note how the payload text `main -> production & checks <ok>` is escaped before it reaches Telegram.
+
 ## Features
 
 - `POST /webhook` accepts a JSON object and sends a message built from your template

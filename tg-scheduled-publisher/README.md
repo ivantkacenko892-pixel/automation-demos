@@ -6,6 +6,24 @@ Run it from cron (or with `--loop`) and every post whose time has come is publis
 
 > Portfolio demo project. Pure Python standard library, no third-party dependencies.
 
+## Demo
+
+Dry run on the bundled `posts.example.csv` (two posts are due, one is scheduled for the year 2099):
+
+```bash
+python -m publisher --posts posts.example.csv
+```
+
+```text
+--- dry run: this post would be published ---
+Good morning! This is the first scheduled post of the demo channel.
+---------------------------------------------
+--- dry run: this post would be published ---
+Evening update: three links worth reading today.
+---------------------------------------------
+Would publish 2 post(s); 3 in the schedule.
+```
+
 ## Features
 
 - Schedule in a plain CSV file: `publish_at,text`

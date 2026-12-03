@@ -5,6 +5,35 @@ Tidy up a messy folder (Downloads, a shared drive, an export directory) by sorti
 
 > Portfolio demo project. Pure Python standard library, no third-party dependencies.
 
+## Demo
+
+Offline and harmless: `examples/demo.py` fills a temporary folder with six files (one name collides with an existing file),
+sorts it and then undoes everything:
+
+```bash
+python examples/demo.py
+```
+
+```text
+$ python -m organizer <folder>        (dry run)
+holiday.jpg  ->  Images/holiday.jpg
+invoice.pdf  ->  Documents/invoice.pdf
+notes.xyz  ->  Other/notes.xyz
+photo.png  ->  Images/photo (1).png
+setup.zip  ->  Archives/setup.zip
+song.mp3  ->  Audio/song.mp3
+
+Dry run: 6 file(s) would be moved. Add --apply to do it.
+
+$ python -m organizer <folder> --apply
+Moved 6 file(s). To undo: python -m organizer --undo "<folder>/.organizer-log-20250310-120000.json"
+
+$ python -m organizer --undo <log>
+Restored 6 file(s).
+```
+
+`Images/photo.png` already existed, so the new `photo.png` became `photo (1).png` - nothing was overwritten.
+
 ## Usage
 
 ```bash

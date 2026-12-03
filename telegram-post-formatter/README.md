@@ -5,6 +5,44 @@ bullet lists, hashtag handling, and automatic splitting of long posts under Tele
 
 > Portfolio demo project. Pure Python standard library, no third-party dependencies.
 
+## Demo
+
+Input (`examples/post.md`):
+
+```markdown
+# Weekly update
+
+**Big news:** we shipped the *new* export tool.
+
+- faster `csv` export
+- fixed a bug with <tags> & ampersands
+
+Read more: [release notes](https://example.com/notes?a=1&b=2)
+
+#product #Update
+```
+
+```bash
+python -m tgformat examples/post.md --hashtag weekly
+```
+
+```html
+<b>Weekly update</b>
+
+<b>Big news:</b> we shipped the <i>new</i> export tool.
+
+• faster <code>csv</code> export
+• fixed a bug with &lt;tags&gt; &amp; ampersands
+
+Read more: <a href="https://example.com/notes?a=1&amp;b=2">release notes</a>
+
+#product #Update
+
+#weekly
+```
+
+The hashtag `#weekly` was missing and was appended; `#product` and `#Update` were already there.
+
 ## Why
 
 Telegram's `HTML` parse mode rejects a message if a single `<` or `&` is not escaped, and long posts are cut or refused.

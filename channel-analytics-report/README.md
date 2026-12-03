@@ -6,6 +6,29 @@ key numbers, the best hours and days to publish, and the top posts by views and 
 > Portfolio demo project. Pure Python standard library, no third-party dependencies.
 > The bundled `examples/metrics.csv` is **synthetic sample data**, not real channel statistics.
 
+## Demo
+
+A report generated from the bundled synthetic data is committed as [`examples/report.md`](examples/report.md):
+
+```bash
+python -m channelreport examples/metrics.csv --title "Weekly channel report (sample data)" -o examples/report.md
+```
+
+Excerpt:
+
+```markdown
+## Key numbers
+
+| Metric | Value |
+| --- | ---: |
+| Total views | 31,500 |
+| Average views per post | 1,575.0 |
+| Median views per post | 1,305.0 |
+| Total reactions | 1,476 |
+| Total forwards | 605 |
+| Average engagement rate | 5.5% |
+```
+
 ## Usage
 
 ```bash

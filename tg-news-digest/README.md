@@ -7,6 +7,30 @@ filters by age and keywords, and posts a formatted digest to a Telegram chat or 
 
 > Portfolio demo project. Pure Python standard library, no third-party dependencies.
 
+## Demo
+
+Offline, takes a second, sends nothing - it runs the whole pipeline on a bundled sample feed
+(`examples/sample_feed.xml`, six stories):
+
+```bash
+python examples/demo.py
+```
+
+```html
+<b>Morning digest</b>
+
+1. <a href="https://news.example.com/cycling-lanes">City council approves new cycling lanes</a> <i>(Sample News)</i>
+
+2. <a href="https://news.example.com/bakery">Local bakery wins "Best in Region" award</a> <i>(Sample News)</i>
+
+3. <a href="https://news.example.com/weather?lang=en&amp;ref=rss">Rain &amp; wind expected: what drivers should know</a> <i>(Sample News)</i>
+
+4. <a href="https://news.example.com/museum">Museum opens an exhibition about the region's railway history</a> <i>(Sample News)</i>
+```
+
+Six stories went in, four came out: the near-duplicate "cycling lanes!" headline and the story from 2024 were filtered out.
+Special characters are escaped (`&amp;`) while apostrophes and quotes stay readable.
+
 ## Features
 
 - RSS 2.0 and Atom parsing (`xml.etree`), tolerant to broken feeds: one failing source does not stop the run
