@@ -9,3 +9,6 @@ feeds.json
 posts.csv
 report.md
 .organizer-log-*.json
+
+# ...but the committed sample report stays
+!channel-analytics-report/examples/report.md
