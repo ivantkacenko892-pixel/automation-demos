@@ -1,0 +1,29 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+        project:
+          - tg-news-digest
+          - tg-scheduled-publisher
+          - webhook-telegram-relay
+          - telegram-post-formatter
+          - news-duplicate-finder
+          - channel-analytics-report
+          - folder-organizer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        working-directory: ${{ matrix.project }}
+        run: python -m unittest discover -v

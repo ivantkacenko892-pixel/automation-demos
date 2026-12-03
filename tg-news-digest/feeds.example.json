@@ -1,0 +1,6 @@
+{
+  "feeds": [
+    { "name": "BBC World", "url": "https://feeds.bbci.co.uk/news/world/rss.xml" },
+    { "name": "Hacker News", "url": "https://news.ycombinator.com/rss" }
+  ]
+}

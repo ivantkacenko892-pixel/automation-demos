@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+*.tmp
+
+# local runtime files of the demo tools
+state.json
+feeds.json
+posts.csv
+report.md
+.organizer-log-*.json
