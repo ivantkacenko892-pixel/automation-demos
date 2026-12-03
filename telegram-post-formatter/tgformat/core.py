@@ -20,6 +20,11 @@ _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 _PLACEHOLDER = re.compile(r"\x00(\d+)\x00")
 
 
+def _href(url: str) -> str:
+    """Make a URL safe inside href="...": escape & < > and percent-encode quote characters."""
+    return escape(url, quote=False).replace('"', "%22").replace("'", "%27")
+
+
 def markdown_to_telegram_html(text: str) -> str:
     """Convert a small Markdown subset to the HTML that Telegram understands.
 
@@ -35,7 +40,7 @@ def markdown_to_telegram_html(text: str) -> str:
     text = text.replace("\x00", "")
     text = _CODE.sub(lambda m: keep(f"<code>{escape(m.group(1), quote=False)}</code>"), text)
     text = _LINK.sub(
-        lambda m: keep(f'<a href="{escape(m.group(2), quote=True)}">{escape(m.group(1), quote=False)}</a>'),
+        lambda m: keep(f'<a href="{_href(m.group(2))}">{escape(m.group(1), quote=False)}</a>'),
         text,
     )
     text = escape(text, quote=False)

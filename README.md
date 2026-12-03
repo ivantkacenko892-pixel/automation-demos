@@ -20,7 +20,7 @@ They are portfolio demo projects. They use **synthetic sample data**, no real cl
 - **Safe by default**: every tool that can send or change something runs as a *dry run* until you pass `--send` / `--apply`.
 - **No secrets in code**: tokens come from environment variables and are never printed or stored.
 - **Idempotent and recoverable**: state files are written atomically; re-running does not repeat work; destructive actions can be undone.
-- **Tested offline**: fake clients and temporary files, no network needed. In total 138 unit tests.
+- **Tested offline**: fake clients and temporary files, no network needed. In total 142 unit tests.
 - **No dependencies**: nothing to install except Python.
 
 ## Run the tests

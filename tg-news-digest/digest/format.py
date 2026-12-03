@@ -11,14 +11,23 @@ TELEGRAM_LIMIT = 4096
 MAX_TITLE_CHARS = 300
 
 
+def _text(value: str) -> str:
+    """Escape text for Telegram HTML. Only & < > need escaping; quotes stay readable (no &#x27;)."""
+    return escape(value, quote=False)
+
+
+def _href(url: str) -> str:
+    """Make a URL safe inside href="...": escape & < > and percent-encode quote characters."""
+    return _text(url).replace('"', "%22").replace("'", "%27")
+
+
 def format_item(item: Item, index: int) -> str:
     title = item.title.strip()
     if len(title) > MAX_TITLE_CHARS:
         title = title[: MAX_TITLE_CHARS - 1] + "…"
-    link = escape(item.link, quote=True)
-    source = escape(item.source) if item.source else ""
+    source = _text(item.source) if item.source else ""
     suffix = f" <i>({source})</i>" if source else ""
-    return f'{index}. <a href="{link}">{escape(title)}</a>{suffix}'
+    return f'{index}. <a href="{_href(item.link)}">{_text(title)}</a>{suffix}'
 
 
 def format_digest(
@@ -31,7 +40,7 @@ def format_digest(
     selected = list(items)[:max_items]
     if not selected:
         return []
-    header = f"<b>{escape(title)}</b>"
+    header = f"<b>{_text(title)}</b>"
     messages: List[str] = []
     current = header
     for index, item in enumerate(selected, start=1):

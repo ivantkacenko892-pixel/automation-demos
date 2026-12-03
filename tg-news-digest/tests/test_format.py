@@ -14,6 +14,18 @@ class FormatTests(unittest.TestCase):
         self.assertIn("&lt;b&gt;Tom &amp; Jerry&lt;/b&gt;", line)
         self.assertIn('href="https://e.com/?a=1&amp;b=2"', line)
 
+    def test_apostrophes_and_quotes_stay_readable(self):
+        # Telegram guarantees only &lt; &gt; &amp; &quot; - a title like "Modi's" must not become "&#x27;"
+        line = format_item(make_item("Modi's bills \"expand\" parliament", source="Reuters' feed"), 1)
+        self.assertIn("Modi's bills \"expand\" parliament", line)
+        self.assertIn("(Reuters' feed)", line)
+        self.assertNotIn("&#x27;", line)
+        self.assertNotIn("&quot;", line)
+
+    def test_quotes_in_links_are_percent_encoded(self):
+        line = format_item(make_item("Story", link="https://e.com/it's?q=\"x\"&a=1"), 1)
+        self.assertIn('href="https://e.com/it%27s?q=%22x%22&amp;a=1"', line)
+
     def test_empty_digest(self):
         self.assertEqual(format_digest([]), [])
 

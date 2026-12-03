@@ -20,6 +20,15 @@ class MarkdownTests(unittest.TestCase):
             '<a href="https://example.com/?a=1&amp;b=2">site</a>',
         )
 
+    def test_quotes_in_links_are_percent_encoded(self):
+        self.assertEqual(
+            markdown_to_telegram_html("[wiki](https://en.wikipedia.org/wiki/Cat's_Cradle)"),
+            '<a href="https://en.wikipedia.org/wiki/Cat%27s_Cradle">wiki</a>',
+        )
+
+    def test_apostrophes_in_text_stay_readable(self):
+        self.assertEqual(markdown_to_telegram_html("It's \"fine\""), "It's \"fine\"")
+
     def test_unsafe_links_are_not_converted(self):
         result = markdown_to_telegram_html("[x](javascript:alert(1))")
         self.assertNotIn("<a ", result)
