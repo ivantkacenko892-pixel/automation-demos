@@ -19,6 +19,7 @@ jobs:
           - news-duplicate-finder
           - channel-analytics-report
           - folder-organizer
+          - salon-booking-bot
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

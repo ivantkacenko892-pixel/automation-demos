@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.png" alt="automation-demos: 7 small Python tools for content and Telegram workflows">
+  <img src="docs/banner.png" alt="automation-demos: 8 small Python tools for content and Telegram workflows">
 </p>
 
 <p align="center">
@@ -11,8 +11,9 @@
 
 # automation-demos
 
-Seven small, working **automation tools for people who publish content** - news channels, newsrooms, community managers.
-They fetch, clean, schedule, format, analyse and organise things that are usually done by hand, and they do it safely.
+Eight small, working **automation tools for people who publish content** - news channels, newsrooms, community managers -
+and for small businesses that take bookings. They fetch, clean, schedule, format, analyse, book and organise things
+that are usually done by hand, and they do it safely.
 
 Each project is self-contained: its own README with a demo, a command line interface, sample data and unit tests.
 Everything is plain Python (standard library only) - nothing to install.
@@ -29,6 +30,7 @@ python tg-news-digest/examples/demo.py          # RSS -> de-duplicated digest (o
 python webhook-telegram-relay/examples/demo.py  # signed webhook -> Telegram message, forged one rejected
 python folder-organizer/examples/demo.py        # sort a messy folder, then undo it
 python news-duplicate-finder/examples/demo.py   # group headlines about the same story (EN + UA)
+python salon-booking-bot/examples/demo.py       # Telegram booking bot: no double bookings, reminders (offline)
 ```
 
 ## Projects
@@ -42,6 +44,7 @@ python news-duplicate-finder/examples/demo.py   # group headlines about the same
 | [`news-duplicate-finder`](news-duplicate-finder) | Finds headlines about the same story (EN/UA/RU) | similarity scoring, clustering, inverted index |
 | [`channel-analytics-report`](channel-analytics-report) | CSV of post metrics -> Markdown report | data validation, statistics, report generation |
 | [`folder-organizer`](folder-organizer) | Sorts files into folders with dry run and undo | filesystem safety, undo log, collision handling |
+| [`salon-booking-bot`](salon-booking-bot) | Telegram bot for appointments: book, cancel, owner alerts, reminders (EN/DE/UK) | conversation state machine, SQLite transactions, race conditions, Bot API long polling |
 
 ## What this repository shows
 
@@ -50,7 +53,7 @@ python news-duplicate-finder/examples/demo.py   # group headlines about the same
 - **No secrets in code**: tokens come from environment variables and are never printed or stored.
 - **Idempotent and recoverable**: state files are written atomically, re-running does not repeat work, destructive actions can be undone.
 - **Integration basics**: HTTP APIs (Telegram Bot API), webhooks with HMAC signatures, RSS/Atom, CSV/JSON.
-- **Tested**: 142 unit tests using fake clients and temporary files (no network needed), run on every push by GitHub Actions on Python 3.11 and 3.12.
+- **Tested**: 249 unit tests using fake clients and temporary files (no network needed), run on every push by GitHub Actions on Python 3.11 and 3.12.
 - **Documented**: a README with a runnable demo for every project.
 
 ## Repository layout
@@ -64,6 +67,7 @@ automation-demos/
   news-duplicate-finder/     dupefinder/        tests/  examples/  README.md
   channel-analytics-report/  channelreport/     tests/  examples/  README.md
   folder-organizer/          organizer/         tests/  examples/  README.md
+  salon-booking-bot/         booking/           tests/  examples/  README.md
   run_all_tests.py           runs every project's tests
   .github/workflows/         continuous integration
 ```
